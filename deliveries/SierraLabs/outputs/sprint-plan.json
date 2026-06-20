@@ -1,0 +1,6 @@
+{
+  "sprint_goal": "Los prospectos quedan registrados y reciben seguimiento a tiempo, y el negocio sabe qué origen los convierte en clientes",
+  "capacity": 20,
+  "committed": 13,
+  "stories": ["US-01", "US-02", "US-03"]
+}

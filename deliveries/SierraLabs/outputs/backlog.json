@@ -1,0 +1,90 @@
+{
+  "epics": [
+    {
+      "id": "E-01",
+      "title": "Dejar de perder prospectos por falta de seguimiento",
+      "value": "Los contactos que llegan por WhatsApp/redes dejan de desaparecer sin atencion; mueve la metrica de exito del MVP (% de contactos con seguimiento dentro de 48 horas).",
+      "priority": 1,
+      "origin": [
+        "mvp:funcionalidades-minimas-(1)-registro-centralizado",
+        "mvp:funcionalidades-minimas-(2)-recordatorio-seguimiento",
+        "mvp:metrica-de-exito",
+        "requisito:R-07",
+        "pain:seguimiento-desorganizado",
+        "pain:contactos-sin-organizar"
+      ]
+    },
+    {
+      "id": "E-02",
+      "title": "Decidir el marketing con datos reales de conversion en vez de intuicion",
+      "value": "El usuario deja de evaluar marketing por likes/clics y decide donde invertir esfuerzo segun conversiones reales por origen.",
+      "priority": 2,
+      "origin": [
+        "mvp:funcionalidades-minimas-(3)-origen-y-conversion",
+        "mvp:funcionalidades-minimas-(4)-reporte-por-origen",
+        "requisito:R-06",
+        "pain:publicidad-sin-medicion",
+        "pain:sin-medicion-resultados",
+        "pain:bajo-impacto-en-ventas"
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-01",
+      "epic": "E-01",
+      "as_a": "consultora independiente o propietario de pyme",
+      "want": "registrar en un solo lugar los contactos que me escriben, con su estado y fecha de ingreso",
+      "so_that": "dejar de depender de conversaciones sueltas de WhatsApp y no perder prospectos",
+      "acceptance_criteria": [
+        "Dado que recibo un mensaje de alguien interesado, cuando lo registro en el sistema, entonces queda guardado con su nombre/contacto y la fecha de ingreso.",
+        "Dado un contacto ya registrado, cuando actualizo su estado (nuevo, en conversacion, cerrado), entonces el sistema refleja ese estado."
+      ],
+      "estimate": 3,
+      "dependencies": [],
+      "open_questions": [],
+      "priority": 1,
+      "origin": ["us:US-01", "requisito:R-07"]
+    },
+    {
+      "id": "US-02",
+      "epic": "E-01",
+      "as_a": "consultora independiente",
+      "want": "recibir un recordatorio cuando un contacto lleva varios dias sin seguimiento",
+      "so_that": "no dejar que los prospectos desaparezcan sin que yo actue",
+      "acceptance_criteria": [
+        "Dado un contacto sin actividad registrada por mas de 3 dias (valor por defecto), cuando se cumple ese plazo, entonces el sistema me notifica que debo darle seguimiento.",
+        "Dado que el usuario quiere un umbral distinto al default, cuando ajusta el numero de dias de inactividad en la configuracion, entonces el sistema usa ese valor configurado para disparar futuros recordatorios en lugar del default de 3 dias.",
+        "Dado un contacto que ya recibio seguimiento dentro del plazo configurado, cuando se evalua el disparo del recordatorio, entonces el sistema no genera una notificacion para ese contacto."
+      ],
+      "estimate": 5,
+      "dependencies": ["US-01"],
+      "open_questions": [],
+      "priority": 2,
+      "origin": ["us:US-02"],
+      "refinement_notes": [
+        "Decision de refinamiento del Developer (negociable, no un hecho del inbox): el inbox (user-stories.md) deja 'N dias' como variable sin valor fijo. Se fija un default razonable de 3 dias, configurable por el usuario, para que la historia sea testeable y quede en Definition of Ready. Si el equipo/usuario valida un valor distinto, se ajusta el default sin cambiar el criterio de aceptacion estructural (umbral configurable)."
+      ]
+    },
+    {
+      "id": "US-03",
+      "epic": "E-02",
+      "as_a": "consultora independiente o propietario de pyme",
+      "want": "saber que canal o publicacion origino cada contacto que se convirtio en cliente, y consultar un reporte por rango de fechas",
+      "so_that": "decidir donde enfocar mi esfuerzo de marketing en vez de hacerlo por intuicion",
+      "acceptance_criteria": [
+        "Dado que registro el origen de un contacto como texto libre (p. ej. 'publicacion X', 'campana Y', sugerido a partir de origenes usados antes), cuando ese contacto pasa a estado cliente, entonces el sistema asocia esa conversion a ese origen tal como fue escrito.",
+        "Dado un rango de fechas, cuando consulto el reporte, entonces veo cuantos contactos y cuantas conversiones hubo por cada origen (agrupando por el texto exacto del origen registrado).",
+        "Dado que estoy registrando el origen de un nuevo contacto, cuando empiezo a escribir, entonces el sistema me sugiere origenes ya usados anteriormente, sin obligarme a elegir de un catalogo cerrado."
+      ],
+      "estimate": 5,
+      "dependencies": ["US-01"],
+      "open_questions": [],
+      "priority": 3,
+      "origin": ["us:US-03", "requisito:R-06"],
+      "refinement_notes": [
+        "Decision de refinamiento del Developer (negociable, no un hecho del inbox): requisitos.md y user-stories.md solo dan ejemplos de origen ('publicacion X', 'campana Y') sin definir si debe ser texto libre o catalogo predefinido. Se decide texto libre con sugerencias basadas en origenes ya registrados (sin catalogo cerrado), para no bloquear al usuario con categorias que el inbox no valido. Si se descubre evidencia de que el usuario necesita un catalogo cerrado, se reabre esta decision."
+      ]
+    }
+  ]
+}
