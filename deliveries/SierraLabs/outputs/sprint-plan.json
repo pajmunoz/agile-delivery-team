@@ -2,5 +2,11 @@
   "sprint_goal": "Los prospectos quedan registrados y reciben seguimiento a tiempo, y el negocio sabe qué origen los convierte en clientes",
   "capacity": 20,
   "committed": 13,
-  "stories": ["US-01", "US-02", "US-03"]
+  "stories": ["US-01", "US-02", "US-03"],
+  "excluded": [
+    {
+      "id": "US-99",
+      "reason": "No supera la Definition of Ready: preguntas abiertas sin resolver, sin criterios de aceptación, estimación de 13 pts supera el máximo de 8, dependencia sobre US-404 inexistente, y origen 'us:inventado' viola la regla de cero invención."
+    }
+  ]
 }
